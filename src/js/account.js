@@ -44,10 +44,22 @@ onAuthStateChanged(auth, async (user) => {
   accountEmail.textContent = user.email || "Signed-in Rexburg Bites member";
   const key = `rexburg-bites-favorites:${user.uid}`;
   const favoriteIds = new Set(JSON.parse(localStorage.getItem(key) || "[]").map(String));
+  let savedDetails = [];
+  try {
+    savedDetails = JSON.parse(localStorage.getItem(`${key}:details`) || "[]");
+  } catch (error) {
+    console.warn("Unable to load saved restaurant details", error);
+  }
   try {
     const snapshot = await getDocs(collection(db, "restaurants"));
-    renderFavorites(snapshot.docs.map((document) => ({ id: document.id, ...document.data() })), favoriteIds);
+    const restaurants = snapshot.docs.map((document) => ({ id: document.id, ...document.data() }));
+    const restaurantsById = new Map(restaurants.map((restaurant) => [String(restaurant.id), restaurant]));
+    savedDetails.forEach((restaurant) => {
+      if (!restaurantsById.has(String(restaurant.id))) restaurantsById.set(String(restaurant.id), restaurant);
+    });
+    renderFavorites([...restaurantsById.values()], favoriteIds);
   } catch (error) {
+    renderFavorites(savedDetails, favoriteIds);
     status.textContent = "Your account loaded, but saved restaurants could not be retrieved.";
     console.error("Unable to load favorites", error);
   }
