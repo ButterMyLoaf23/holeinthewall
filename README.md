@@ -1,6 +1,6 @@
 # Rexburg Bites
 
-Rexburg Bites is a static Firebase-hosted restaurant finder for Rexburg, Idaho. The presentation path is the restaurant finder at `src/index.html`, with email/password and Google authentication, a protected full restaurant guide, a public three-marker preview, favorites, search, cuisine filters, sorting, dark mode, an interactive Leaflet map, and member reviews.
+Rexburg Bites is a static Firebase-hosted restaurant finder for Rexburg, Idaho. The presentation path is the restaurant finder at `src/index.html`, with email/password and Google authentication, a protected full restaurant guide, a public six-marker preview, favorites, search, cuisine filters, sorting, dark mode, an interactive Leaflet map, and member reviews.
 
 ## Run locally
 

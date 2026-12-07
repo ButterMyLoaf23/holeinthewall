@@ -55,6 +55,7 @@ h2 { font-family: Fraunces, Georgia, serif; font-size: 25px; letter-spacing: -.8
 .empty-state { color: var(--muted); font-size: 13px; padding: 34px 5px; text-align: center; }
 .map-panel { min-height: 585px; position: relative; } #map { height: 100%; min-height: 585px; }
 .leaflet-container { background: var(--map-bg); font-family: "DM Sans", sans-serif; } .leaflet-control-zoom { border: 0 !important; box-shadow: 0 2px 8px rgba(39,37,33,.15) !important; } .leaflet-control-zoom a { background: var(--surface) !important; color: var(--ink) !important; }
+body.dark .leaflet-layer, body.dark .leaflet-control-zoom-in, body.dark .leaflet-control-zoom-out, body.dark .leaflet-control-attribution, body.dark .leaflet-control { filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%); }
 .custom-marker { align-items: center; background: var(--orange); border: 3px solid var(--surface); border-radius: 50% 50% 50% 0; box-shadow: 0 3px 9px rgba(56,35,25,.28); color: white; display: flex; font-size: 11px; height: 30px; justify-content: center; transform: rotate(-45deg); width: 30px; }
 .custom-marker span { transform: rotate(45deg); } .map-legend { background: color-mix(in srgb, var(--surface) 93%, transparent); bottom: 19px; color: var(--muted); font-size: 10px; left: 19px; padding: 10px 12px; position: absolute; z-index: 500; }
 .auth-panel { align-items: end; background: var(--surface-soft); border-bottom: 1px solid var(--line); display: flex; gap: 28px; justify-content: space-between; padding: 22px max(30px, calc((100vw - 1240px) / 2)); }

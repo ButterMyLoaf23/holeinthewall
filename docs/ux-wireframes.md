@@ -9,7 +9,7 @@ These low-fidelity wireframes describe the responsive layout in `src/index.html`
 │ RB rexburgbites       Explore   Favorites (0)       Sign in  ◐ Share │
 ├──────────────────────────────────────────────────────────────────────┤
 │ Your local table awaits                         ● Rexburg, ID         │
-│ Good food is closer than you think.             28 places nearby      │
+│ Good food is closer than you think.             18 places nearby      │
 │ Find spots locals keep coming back to.                                │
 │ [ Search restaurants, dishes, or neighborhoods ] [All] [Coffee] ...  │
 ├───────────────────────────────┬──────────────────────────────────────┤
