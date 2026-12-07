@@ -27,7 +27,7 @@ Do not commit service-account keys. Deploy the rules and hosting site from the r
 firebase deploy --only firestore:rules,hosting
 ```
 
-The Firestore rules intentionally allow public reads only from `restaurantPreviews` and reviews, authenticated reads from `restaurants`, and review creation only for signed-in users. The `projects` collection and the older `projects.html`, `cr.html`, `crd.html`, and `crud.html` pages are retained as the original class CRUD demonstration; they are not part of the Rexburg Bites presentation flow.
+The Firestore rules intentionally allow public reads from restaurant data and reviews, while review creation is limited to signed-in users. The `projects` collection and the older `projects.html`, `cr.html`, `crd.html`, and `crud.html` pages are retained as the original class CRUD demonstration; they are not part of the Rexburg Bites presentation flow.
 
 ## Verification
 

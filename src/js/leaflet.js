@@ -173,24 +173,31 @@ document.querySelector("#shareButton").addEventListener("click", async () => {
 
 const authButton = document.querySelector("#accountButton");
 async function loadRestaurants(user) {
-  markerLayer.clearLayers();
-  markerById.clear();
-  restaurants = [];
+  const fallbackRestaurants = previewRestaurants;
+  if (!restaurants.length) {
+    restaurants = fallbackRestaurants;
+    restaurants.forEach((restaurant) => createMarker(restaurant));
+    render();
+  }
   try {
     const snapshot = await getDocs(collection(db, user ? "restaurants" : "restaurantPreviews"));
-    restaurants = snapshot.docs.map((document) => ({ id: document.id, ...document.data() }));
-    if (!user && restaurants.length < previewRestaurants.length) restaurants = previewRestaurants;
+    const firestoreRestaurants = snapshot.docs.map((document) => ({ id: document.id, ...document.data() }));
+    const hasCurrentRestaurantSet = previewRestaurants.every((preview) => firestoreRestaurants.some((restaurant) => restaurant.id === preview.id));
+    const nextRestaurants = hasCurrentRestaurantSet ? firestoreRestaurants : fallbackRestaurants;
+    markerLayer.clearLayers();
+    markerById.clear();
+    restaurants = nextRestaurants;
     restaurants.forEach((restaurant) => createMarker(restaurant));
     render();
     document.querySelector("#statusMessage").textContent = user
       ? "You are viewing the full restaurant guide and private marker details."
       : "This preview shows public Rexburg restaurant spots. Sign in to unlock the full restaurant guide.";
   } catch (error) {
-    if (!user) {
-      restaurants = previewRestaurants;
-      restaurants.forEach((restaurant) => createMarker(restaurant));
-      render();
-    }
+    restaurants = fallbackRestaurants;
+    markerLayer.clearLayers();
+    markerById.clear();
+    restaurants.forEach((restaurant) => createMarker(restaurant));
+    render();
     document.querySelector("#statusMessage").textContent = user ? "Your account is signed in, but restaurant data could not be loaded." : "Showing a sample preview while restaurant data reconnects.";
     console.error("Unable to load restaurant data", error);
   }
@@ -210,4 +217,6 @@ onAuthStateChanged(auth, async (user) => {
   await loadRestaurants(user);
 });
 
+restaurants = previewRestaurants;
+restaurants.forEach((restaurant) => createMarker(restaurant));
 render();
