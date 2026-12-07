@@ -7,6 +7,12 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 let restaurants = [];
 
+const previewRestaurants = [
+  { id: "hickory", name: "The Hickory", cuisine: "american", label: "Smokehouse & comfort food", address: "155 W Main St", rating: 4.8, distance: "0.4 mi", letter: "H", lat: 43.8239, lng: -111.7927 },
+  { id: "cucina-fresca", name: "Cucina Fresca", cuisine: "italian", label: "Fresh pasta & Italian plates", address: "22 S 1st E", rating: 4.7, distance: "0.6 mi", letter: "C", lat: 43.8253, lng: -111.7885 },
+  { id: "the-grind", name: "The Grind", cuisine: "coffee", label: "Coffee, breakfast & pastries", address: "60 W Main St", rating: 4.9, distance: "0.3 mi", letter: "G", lat: 43.8234, lng: -111.7912 }
+];
+
 const map = L.map("map", { zoomControl: false }).setView([43.8231, -111.7924], 14);
 L.control.zoom({ position: "bottomright" }).addTo(map);
 const lightTiles = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
@@ -105,6 +111,7 @@ function render() {
         <h3>${escapeHtml(restaurant.name)}</h3>
         <p class="card-meta">${escapeHtml(restaurant.label)}</p>
         <div class="card-rating"><span class="star">&#9733;</span> ${escapeHtml(restaurant.rating)}<span class="distance">${escapeHtml(restaurant.distance)}</span></div>
+        <a class="review-link" href="review.html?restaurant=${encodeURIComponent(restaurant.id)}" onclick="event.stopPropagation()">Reviews</a>
       </div>
       <button class="favorite-button ${favorites.has(restaurant.id) ? "is-favorite" : ""}" type="button" data-favorite="${restaurant.id}" aria-label="${favorites.has(restaurant.id) ? "Remove" : "Add"} ${escapeHtml(restaurant.name)} ${favorites.has(restaurant.id) ? "from" : "to"} favorites">${favorites.has(restaurant.id) ? "&#9829;" : "&#9825;"}</button>
     </article>
@@ -163,13 +170,19 @@ async function loadRestaurants(user) {
   try {
     const snapshot = await getDocs(collection(db, user ? "restaurants" : "restaurantPreviews"));
     restaurants = snapshot.docs.map((document) => ({ id: document.id, ...document.data() }));
+    if (!user && restaurants.length === 0) restaurants = previewRestaurants;
     restaurants.forEach((restaurant) => createMarker(restaurant));
     render();
     document.querySelector("#statusMessage").textContent = user
       ? "You are viewing the full restaurant guide and private marker details."
       : "This preview shows a few public markers. Sign in to unlock the full restaurant guide.";
   } catch (error) {
-    document.querySelector("#statusMessage").textContent = user ? "Your account is signed in, but restaurant data could not be loaded." : "Preview markers could not be loaded.";
+    if (!user) {
+      restaurants = previewRestaurants;
+      restaurants.forEach((restaurant) => createMarker(restaurant));
+      render();
+    }
+    document.querySelector("#statusMessage").textContent = user ? "Your account is signed in, but restaurant data could not be loaded." : "Showing a sample preview while restaurant data reconnects.";
     console.error("Unable to load restaurant data", error);
   }
 }
@@ -181,9 +194,9 @@ onAuthStateChanged(auth, async (user) => {
   loadSavedFavorites(user);
   document.querySelector(".favorite-count").textContent = favorites.size;
   if (user) {
-    authButton.onclick = () => signOut(auth);
+    authButton.onclick = (event) => { event.preventDefault(); signOut(auth); };
   } else {
-    authButton.onclick = () => { window.location.href = "auth.html"; };
+    authButton.onclick = null;
   }
   await loadRestaurants(user);
 });

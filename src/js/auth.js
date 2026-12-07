@@ -1,5 +1,5 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.2/firebase-app.js";
-import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.2/firebase-auth.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signInWithPopup, GoogleAuthProvider, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.2/firebase-auth.js";
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
@@ -9,6 +9,7 @@ const password = document.querySelector("#authPassword");
 const title = document.querySelector("#authTitle");
 const submit = document.querySelector("#authSubmit");
 const toggle = document.querySelector("#authToggle");
+const googleButton = document.querySelector("#googleAuthButton");
 const message = document.querySelector("#authMessage");
 const themeButton = document.querySelector("#themeButton");
 let registering = false;
@@ -36,6 +37,20 @@ toggle.addEventListener("click", () => {
   toggle.textContent = registering ? "Already have an account? Sign in" : "Need an account? Register";
   password.autocomplete = registering ? "new-password" : "current-password";
   message.textContent = "";
+});
+
+googleButton.addEventListener("click", async () => {
+  message.textContent = "";
+  googleButton.disabled = true;
+  try {
+    await signInWithPopup(auth, new GoogleAuthProvider());
+    window.location.href = "index.html";
+  } catch (error) {
+    message.textContent = error.code === "auth/popup-closed-by-user"
+      ? "Google sign-in was cancelled."
+      : "Unable to sign in with Google. Check that Google sign-in is enabled in Firebase.";
+    googleButton.disabled = false;
+  }
 });
 
 form.addEventListener("submit", async (event) => {

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Read and write restaurant reviews on Rexburg Bites.">
+  <title>Restaurant reviews | Rexburg Bites</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="review-page">
+  <a class="skip-link" href="#review-main">Skip to reviews</a>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Rexburg Bites home"><span class="brand-mark" aria-hidden="true">RB</span><span>rexburg<span class="brand-accent">bites</span></span></a>
+    <div class="header-actions"><a class="back-link" href="index.html">Back to explore</a><button class="theme-button" type="button" id="themeButton" aria-label="Switch to dark mode" aria-pressed="false"><span aria-hidden="true" class="theme-icon">☾</span><span class="theme-label">Dark mode</span></button></div>
+  </header>
+  <main class="review-main" id="review-main">
+    <section class="review-hero"><p class="eyebrow">Community notes</p><h1 id="restaurantName">Restaurant reviews</h1><p id="restaurantLabel" class="account-email">Read what Rexburg Bites members are saying.</p></section>
+    <section class="review-layout">
+      <div><h2><span id="reviewCount">0</span> reviews</h2><div id="reviewList" class="review-list" aria-live="polite"></div><p id="reviewEmpty" class="empty-state">No reviews yet. Be the first to share your experience.</p></div>
+      <section class="review-card" aria-labelledby="reviewFormTitle"><p class="eyebrow">Signed-in members</p><h2 id="reviewFormTitle">Share your experience</h2><p id="reviewAuthMessage" class="auth-intro">Sign in to add a review.</p><form id="reviewForm" class="review-form" hidden><label for="reviewRating">Rating</label><select id="reviewRating" required><option value="5">★★★★★ — Loved it</option><option value="4">★★★★☆ — Great</option><option value="3">★★★☆☆ — Good</option><option value="2">★★☆☆☆ — Needs work</option><option value="1">★☆☆☆☆ — Not for me</option></select><label for="reviewText">Review</label><textarea id="reviewText" minlength="10" maxlength="2000" required placeholder="What should other locals know?"></textarea><button class="primary-button" type="submit" id="reviewSubmit">Publish review</button><p class="auth-message" id="reviewMessage" role="status" aria-live="polite"></p></form><a class="primary-link review-signin" id="reviewSignIn" href="auth.html">Sign in to write a review</a></section>
+    </section>
+  </main>
+  <script src="public/config.js"></script>
+  <script type="module" src="js/review.js"></script>
+</body>
+</html>
