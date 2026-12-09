@@ -42,6 +42,7 @@ lightTiles.addTo(map);
 
 const themeButton = document.querySelector("#themeButton");
 const menuButton = document.querySelector("#menuButton");
+const mobileMenuPanel = document.querySelector("#mobileMenuPanel");
 const mainNavigation = document.querySelector("#mainNavigation");
 const savedTheme = localStorage.getItem("rexburg-bites-theme");
 const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
@@ -65,13 +66,13 @@ themeButton.addEventListener("click", () => {
 applyTheme();
 
 menuButton.addEventListener("click", () => {
-  const isOpen = mainNavigation.classList.toggle("is-open");
+  const isOpen = mobileMenuPanel.classList.toggle("is-open");
   menuButton.classList.toggle("is-open", isOpen);
   menuButton.setAttribute("aria-expanded", String(isOpen));
   menuButton.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
 });
 mainNavigation.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
-  mainNavigation.classList.remove("is-open");
+  mobileMenuPanel.classList.remove("is-open");
   menuButton.classList.remove("is-open");
   menuButton.setAttribute("aria-expanded", "false");
   menuButton.setAttribute("aria-label", "Open navigation menu");
